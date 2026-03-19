@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Phone</title>
+</head>
+<body>
+
+<h2>Search Result</h2>
+
+<table border="1">
+
+<tr>
+<th>Name</th>
+<th>Brand</th>
+<th>Price</th>
+</tr>
+
+{% for phone in phones %}
+
+<tr>
+
+<td>{{ phone.name }}</td>
+<td>{{ phone.brand }}</td>
+<td>{{ phone.price }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a href="/dashboard">Back</a>
+
+</body>
+</html>

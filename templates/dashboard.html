@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Phone Shop</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+<div class="container">
+<a class="navbar-brand">📱 Phone Shop</a>
+<a href="/logout" class="btn btn-danger">Logout</a>
+</div>
+</nav>
+
+<div class="container mt-4">
+
+<h3>Add Phone</h3>
+
+<!-- 🔥 FORM -->
+<form action="/add_phone" method="POST" enctype="multipart/form-data" class="row g-3">
+
+<div class="col-md-3">
+<input type="text" name="name" class="form-control" placeholder="Phone Name" required>
+</div>
+
+<div class="col-md-3">
+<input type="text" name="brand" class="form-control" placeholder="Brand" required>
+</div>
+
+<div class="col-md-2">
+<input type="number" name="price" class="form-control" placeholder="Price" required>
+</div>
+
+<div class="col-md-2">
+<input type="text" name="ram" class="form-control" placeholder="RAM" required>
+</div>
+
+<div class="col-md-2">
+<input type="text" name="storage" class="form-control" placeholder="Storage" required>
+</div>
+
+<div class="col-md-3">
+<input type="text" name="cpu" class="form-control" placeholder="CPU" required>
+</div>
+
+<div class="col-md-3">
+<input type="text" name="battery" class="form-control" placeholder="Battery" required>
+</div>
+
+<div class="col-md-3">
+<input type="file" name="image" class="form-control" required>
+</div>
+
+<div class="col-md-2">
+<button class="btn btn-primary w-100">Add</button>
+</div>
+
+</form>
+
+<hr>
+
+<h3>Phone List</h3>
+
+<table class="table table-bordered text-center align-middle">
+
+<tr>
+<th>ID</th>
+<th>Image</th>
+<th>Name</th>
+<th>Brand</th>
+<th>Price</th>
+<th>RAM</th>
+<th>Storage</th>
+<th>CPU</th>
+<th>Battery</th>
+<th>Delete</th>
+</tr>
+
+{% for phone in phones %}
+
+<tr>
+
+<td>{{ phone.id }}</td>
+
+<td>
+<img src="{{ url_for('static', filename=phone.image) }}" width="80">
+</td>
+
+<td>{{ phone.name }}</td>
+<td>{{ phone.brand }}</td>
+<td>{{ phone.price }}</td>
+
+<td>{{ phone.ram }}</td>
+<td>{{ phone.storage }}</td>
+<td>{{ phone.cpu }}</td>
+<td>{{ phone.battery }}</td>
+
+<td>
+<a href="/delete_phone/{{ phone.id }}" class="btn btn-danger btn-sm">Delete</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
